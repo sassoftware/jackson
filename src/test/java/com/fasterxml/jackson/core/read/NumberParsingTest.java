@@ -504,6 +504,8 @@ public class NumberParsingTest
 +"18702520420240989908678141379300904169936776618861221839938283876222332124814830207"
 +"073816864076428273177778788053613345444299361357958409716099682468768353446625063";
 
+        // Note: BASE_FRACTION alone is >1000 chars, so these numbers exceed DEFAULT_MAX_NUM_LEN.
+        // With Sonatype-2022-6438 enforcement the parser must reject them at tokenisation time.
         for (String asText : new String[] {
                 "50."+BASE_FRACTION,
                 "-37."+BASE_FRACTION,
@@ -516,9 +518,13 @@ public class NumberParsingTest
 
             JsonParser p = createParser(mode, DOC);
             assertToken(JsonToken.START_ARRAY, p.nextToken());
-            assertToken(JsonToken.VALUE_NUMBER_FLOAT, p.nextToken());
-            final BigDecimal exp = new BigDecimal(asText);
-            assertEquals(exp, p.getDecimalValue());
+            try {
+                p.nextToken();
+                fail("Expected StreamConstraintsException for very long decimal: "+asText.length()+" chars");
+            } catch (com.fasterxml.jackson.core.exc.StreamConstraintsException e) {
+                verifyException(e, "Number length");
+                verifyException(e, "exceeds the maximum length");
+            }
             p.close();
         }
     }
@@ -662,14 +668,21 @@ public class NumberParsingTest
     
     private void _testLongNumbers(JsonFactory f, String num, boolean useStream) throws Exception
     {
+        // With Sonatype-2022-6438 enforcement, numbers longer than DEFAULT_MAX_NUM_LEN (1000)
+        // are rejected at tokenisation time with StreamConstraintsException.
         final String doc = "[ "+num+" ]";
         JsonParser p = useStream
                 ? f.createParser(doc.getBytes("UTF-8"))
                         : f.createParser(doc);
         assertToken(JsonToken.START_ARRAY, p.nextToken());
-        assertToken(JsonToken.VALUE_NUMBER_INT, p.nextToken());
-        assertEquals(num, p.getText());
-        assertToken(JsonToken.END_ARRAY, p.nextToken());
+        try {
+            p.nextToken();
+            fail("Expected StreamConstraintsException for "+num.length()+"-digit number");
+        } catch (com.fasterxml.jackson.core.exc.StreamConstraintsException e) {
+            verifyException(e, "Number length");
+            verifyException(e, "exceeds the maximum length");
+        }
+        p.close();
     }
 
     // and alternate take on for #157 (with negative num)
@@ -689,13 +702,19 @@ public class NumberParsingTest
 
     private void _testIssue160LongNumbers(JsonFactory f, String doc, boolean useStream) throws Exception
     {
+        // With Sonatype-2022-6438 enforcement, numbers longer than DEFAULT_MAX_NUM_LEN (1000)
+        // are rejected at tokenisation time with StreamConstraintsException.
         JsonParser p = useStream
                 ? FACTORY.createParser(doc.getBytes("UTF-8"))
                         : FACTORY.createParser(doc);
-        assertToken(JsonToken.VALUE_NUMBER_INT, p.nextToken());
-        BigInteger v = p.getBigIntegerValue();
-        assertNull(p.nextToken());
-        assertEquals(doc, v.toString());
+        try {
+            p.nextToken();
+            fail("Expected StreamConstraintsException for "+doc.length()+"-digit number");
+        } catch (com.fasterxml.jackson.core.exc.StreamConstraintsException e) {
+            verifyException(e, "Number length");
+            verifyException(e, "exceeds the maximum length");
+        }
+        p.close();
     }
 
     // for [jackson-core#181]

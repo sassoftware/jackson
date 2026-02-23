@@ -229,6 +229,13 @@ public abstract class ParserBase extends ParserMinimalBase
      */
     protected int _expLength;
 
+    /**
+     * Constraints to use for validation of content being read.
+     * 
+     * @since 2.15
+     */
+    protected final StreamReadConstraints _streamReadConstraints;
+
     /*
     /**********************************************************
     /* Life-cycle
@@ -238,6 +245,7 @@ public abstract class ParserBase extends ParserMinimalBase
     protected ParserBase(IOContext ctxt, int features) {
         super(features);
         _ioContext = ctxt;
+        _streamReadConstraints = ctxt.streamReadConstraints();
         _textBuffer = ctxt.constructTextBuffer();
         DupDetector dups = Feature.STRICT_DUPLICATE_DETECTION.enabledIn(features)
                 ? DupDetector.rootDetector(this) : null;
@@ -1298,4 +1306,32 @@ public abstract class ParserBase extends ParserMinimalBase
 
     // Can't declare as deprecated, for now, but shouldn't be needed
     protected void _finishString() throws IOException { }
+
+    /**
+     * Helper method to call when starting to parse an array, to verify nesting depth constraints.
+     * 
+     * @param lineNr Line number of the current position
+     * @param colNr Column number of the current position
+     * @throws IOException if nesting depth limit is exceeded
+     * 
+     * @since 2.15
+     */
+    protected final void _createChildArrayContext(final int lineNr, final int colNr) throws IOException {
+        _parsingContext = _parsingContext.createChildArrayContext(lineNr, colNr);
+        _streamReadConstraints.validateNestingDepth(_parsingContext.getNestingDepth());
+    }
+
+    /**
+     * Helper method to call when starting to parse an object, to verify nesting depth constraints.
+     * 
+     * @param lineNr Line number of the current position
+     * @param colNr Column number of the current position
+     * @throws IOException if nesting depth limit is exceeded
+     * 
+     * @since 2.15
+     */
+    protected final void _createChildObjectContext(final int lineNr, final int colNr) throws IOException {
+        _parsingContext = _parsingContext.createChildObjectContext(lineNr, colNr);
+        _streamReadConstraints.validateNestingDepth(_parsingContext.getNestingDepth());
+    }
 }

@@ -1,6 +1,7 @@
 package com.fasterxml.jackson.core.io;
 
 import com.fasterxml.jackson.core.JsonEncoding;
+import com.fasterxml.jackson.core.StreamReadConstraints;
 import com.fasterxml.jackson.core.util.BufferRecycler;
 import com.fasterxml.jackson.core.util.TextBuffer;
 
@@ -56,6 +57,14 @@ public class IOContext
      */
 
     /**
+     * Constraints for streaming reads, used to enforce limits on token lengths,
+     * nesting depth, etc.
+     *
+     * @since 2.15
+     */
+    protected final StreamReadConstraints _streamReadConstraints;
+
+    /**
      * Recycler used for actual allocation/deallocation/reuse
      */
     protected final BufferRecycler _bufferRecycler;
@@ -108,24 +117,39 @@ public class IOContext
 
     /**
      * Main constructor to use.
-     * 
+     *
+     * @param streamReadConstraints Constraints for streaming reads; if {@code null},
+     *   defaults are used
      * @param br BufferRecycler to use, if any ({@code null} if none)
      * @param contentRef Input source reference for location reporting
      * @param managedResource Whether input source is managed (owned) by Jackson library
      *
-     * @since 2.13
+     * @since 2.15
      */
-    public IOContext(BufferRecycler br, ContentReference contentRef, boolean managedResource)
+    public IOContext(StreamReadConstraints streamReadConstraints, BufferRecycler br,
+            ContentReference contentRef, boolean managedResource)
     {
+        _streamReadConstraints = (streamReadConstraints == null)
+                ? StreamReadConstraints.defaults() : streamReadConstraints;
         _bufferRecycler = br;
         _contentReference = contentRef;
         _sourceRef = contentRef.getRawContent();
         _managedResource = managedResource;
     }
 
+    /**
+     * @deprecated Since 2.15, use
+     *   {@link #IOContext(StreamReadConstraints, BufferRecycler, ContentReference, boolean)}
+     *   instead.
+     */
+    @Deprecated // since 2.15
+    public IOContext(BufferRecycler br, ContentReference contentRef, boolean managedResource) {
+        this(null, br, contentRef, managedResource);
+    }
+
     @Deprecated // since 2.13
     public IOContext(BufferRecycler br, Object rawContent, boolean managedResource) {
-        this(br, ContentReference.rawReference(rawContent), managedResource);
+        this(null, br, ContentReference.rawReference(rawContent), managedResource);
     }
 
     public void setEncoding(JsonEncoding enc) {
@@ -156,6 +180,17 @@ public class IOContext
      */
     public ContentReference contentReference() {
         return _contentReference;
+    }
+
+    /**
+     * Accessor for the stream-read constraints active for this context.
+     *
+     * @return Active {@link StreamReadConstraints}
+     *
+     * @since 2.15
+     */
+    public StreamReadConstraints streamReadConstraints() {
+        return _streamReadConstraints;
     }
 
     /**
