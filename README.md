@@ -706,5 +706,5 @@ limitations under the License.
 
 ## Contact
 
-**Security Vulnerability Research and Remediation**
-Author: Jinwoo Hwang
+**Security Vulnerability Research and Remediation Author**
+: [Jinwoo Hwang](https://JinwooHwang.com)
