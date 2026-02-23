@@ -598,7 +598,7 @@ deploy it to your internal artifact repository.
 | `src/test/java/.../read/NumberParsingTest.java` | Modified | +39 | Updated 3 `verifyException` call sites |
 | `src/test/java/.../read/ArrayParsingTest.java` | Modified | +143 | `testCVE_2025_52999`, `testCustomNestingDepthConstraint` |
 
-Total: **16 files changed, 1 606 insertions** (as reported by `git diff jackson-core-2.13.5 --stat`).
+Total: **16 files changed, 1,606 insertions** (as reported by `git diff jackson-core-2.13.5 --stat`).
 
 ---
 
