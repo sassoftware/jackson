@@ -4,7 +4,7 @@ This branch (`2.13.5-CVE-2025-52999-sonatype-2022-6438`) contains a comprehensiv
 vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
 aligned with the API introduced in jackson-core 2.15.0 but extended with broader parser coverage
 and additional attack-vector protections — addressing both a nesting-depth exhaustion attack
-(CVE-2025-52999) and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of 2.13.5.
+(CVE-2025-52999) and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
 
 ---
 
