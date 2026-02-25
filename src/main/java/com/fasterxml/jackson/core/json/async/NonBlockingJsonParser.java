@@ -397,12 +397,14 @@ public class NonBlockingJsonParser
                 }
                 _intLength = len;
             }
+            _streamReadConstraints.validateIntegerLength(_intLength);
             return _valueComplete(JsonToken.VALUE_NUMBER_INT);
 
         case MINOR_NUMBER_FRACTION_DIGITS:
             _expLength = 0;
             // fall through
         case MINOR_NUMBER_EXPONENT_DIGITS:
+            _streamReadConstraints.validateFPLength(_intLength + _fractLength + _expLength);
             return _valueComplete(JsonToken.VALUE_NUMBER_FLOAT);
 
         case MINOR_NUMBER_EXPONENT_MARKER:
@@ -1356,6 +1358,7 @@ public class NonBlockingJsonParser
         }
         _intLength = outPtr;
         _textBuffer.setCurrentLength(outPtr);
+        _streamReadConstraints.validateIntegerLength(_intLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_INT);
     }
 
@@ -1422,6 +1425,7 @@ public class NonBlockingJsonParser
         }
         _intLength = outPtr-1;
         _textBuffer.setCurrentLength(outPtr);
+        _streamReadConstraints.validateIntegerLength(_intLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_INT);
     }
 
@@ -1632,6 +1636,7 @@ public class NonBlockingJsonParser
         }
         _intLength = outPtr+negMod;
         _textBuffer.setCurrentLength(outPtr);
+        _streamReadConstraints.validateIntegerLength(_intLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_INT);
     }
 
@@ -1718,6 +1723,7 @@ public class NonBlockingJsonParser
         _textBuffer.setCurrentLength(outPtr);
         // negative, int-length, fract-length already set, so...
         _expLength = expLen;
+        _streamReadConstraints.validateFPLength(_intLength + _fractLength + _expLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_FLOAT);
     }
 
@@ -1767,6 +1773,7 @@ public class NonBlockingJsonParser
         _textBuffer.setCurrentLength(outPtr);
         // negative, int-length, fract-length already set, so...
         _expLength = 0;
+        _streamReadConstraints.validateFPLength(_intLength + _fractLength + _expLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_FLOAT);
     }
 
@@ -1812,6 +1819,7 @@ public class NonBlockingJsonParser
         _textBuffer.setCurrentLength(outPtr);
         // negative, int-length, fract-length already set, so...
         _expLength = expLen;
+        _streamReadConstraints.validateFPLength(_intLength + _fractLength + _expLength);
         return _valueComplete(JsonToken.VALUE_NUMBER_FLOAT);
     }
 

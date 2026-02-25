@@ -295,6 +295,14 @@ public class JsonFactory
      */
     protected final char _quoteChar;
 
+    /**
+     * Constraints to apply to stream reads, governing limits on token lengths,
+     * nesting depth, and similar.
+     *
+     * @since 2.15
+     */
+    protected final StreamReadConstraints _streamReadConstraints;
+
     /*
     /**********************************************************
     /* Construction
@@ -316,6 +324,7 @@ public class JsonFactory
     public JsonFactory(ObjectCodec oc) {
         _objectCodec = oc;
         _quoteChar = DEFAULT_QUOTE_CHAR;
+        _streamReadConstraints = StreamReadConstraints.defaults();
     }
 
     /**
@@ -342,6 +351,8 @@ public class JsonFactory
         _rootValueSeparator = src._rootValueSeparator;
         _maximumNonEscapedChar = src._maximumNonEscapedChar;
         _quoteChar = src._quoteChar;
+        _streamReadConstraints = src._streamReadConstraints == null ?
+            StreamReadConstraints.defaults() : src._streamReadConstraints;
     }
 
     /**
@@ -366,6 +377,7 @@ public class JsonFactory
         _rootValueSeparator = b._rootValueSeparator;
         _maximumNonEscapedChar = b._maximumNonEscapedChar;
         _quoteChar = b._quoteChar;
+        _streamReadConstraints = StreamReadConstraints.defaults();
     }
 
     /**
@@ -390,6 +402,7 @@ public class JsonFactory
         _rootValueSeparator = null;
         _maximumNonEscapedChar = 0;
         _quoteChar = DEFAULT_QUOTE_CHAR;
+        _streamReadConstraints = StreamReadConstraints.defaults();
     }
 
     /**
@@ -1934,7 +1947,7 @@ public class JsonFactory
         if (contentRef == null) {
             contentRef = ContentReference.unknown();
         }
-        return new IOContext(_getBufferRecycler(), contentRef, resourceManaged);
+        return new IOContext(_streamReadConstraints, _getBufferRecycler(), contentRef, resourceManaged);
     }
 
     /**
@@ -1949,7 +1962,7 @@ public class JsonFactory
      */
     @Deprecated // @since 2.13
     protected IOContext _createContext(Object rawContentRef, boolean resourceManaged) {
-        return new IOContext(_getBufferRecycler(),
+        return new IOContext(_streamReadConstraints, _getBufferRecycler(),
                 _createContentReference(rawContentRef),
                 resourceManaged);
     }
@@ -1967,7 +1980,7 @@ public class JsonFactory
     protected IOContext _createNonBlockingContext(Object srcRef) {
         // [jackson-core#479]: allow recycling for non-blocking parser again
         // now that access is thread-safe
-        return new IOContext(_getBufferRecycler(),
+        return new IOContext(_streamReadConstraints, _getBufferRecycler(),
                 _createContentReference(srcRef),
                 false);
     }

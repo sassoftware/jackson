@@ -48,9 +48,8 @@ public final class JsonReadContext extends JsonStreamContext
     protected int _columnNr;
 
     /*
-    /**********************************************************
-    /* Instance construction, config, reuse
-    /**********************************************************
+     * Instance construction, config, reuse
+     * Deprecated since 2.15
      */
 
     public JsonReadContext(JsonReadContext parent, DupDetector dups, int type, int lineNr, int colNr) {
@@ -61,6 +60,7 @@ public final class JsonReadContext extends JsonStreamContext
         _lineNr = lineNr;
         _columnNr = colNr;
         _index = -1;
+        _nestingDepth = parent == null ? 0 : parent._nestingDepth + 1;
     }
 
     /**

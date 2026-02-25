@@ -15,7 +15,7 @@
   <name>Jackson-core</name>
   <version>2.13.5</version>
   <packaging>bundle</packaging>
-  <description>Core Jackson processing abstractions (aka Streaming API), implementation for JSON</description>
+  <description>Core Jackson processing abstractions (aka Streaming API), implementation for JSON, and a comprehensive security remediation of two denial-of-service vulnerabilities reported in CVE-2025-52999 and sonatype-2022-6438 (https://github.com/sassoftware/jackson)</description>
   <licenses>
     <license>
       <name>The Apache Software License, Version 2.0</name>
@@ -37,11 +37,11 @@
     <!-- 04-Mar-2019, tatu: Retain Java6/JDK1.6 compatibility for annotations for Jackson 2.x,
              but use Moditect to get JDK9+ module info support; need newer bundle plugin as well
       -->
-    <javac.src.version>1.6</javac.src.version>
-    <javac.target.version>1.6</javac.target.version>
+    <javac.src.version>1.8</javac.src.version>
+    <javac.target.version>1.8</javac.target.version>
 
-    <maven.compiler.source>1.6</maven.compiler.source>
-    <maven.compiler.target>1.6</maven.compiler.target>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
 
    <!-- 16-Nov-2022, tatu: [core#838] Verify Android SDK compatibility.
          Baseline compatibility:
