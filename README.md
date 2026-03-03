@@ -1,10 +1,9 @@
-# Analysis and Remediation of CVE-2025-52999 & Sonatype-2022-6438 
+# Analysis and Remediation of CVE-2025-52999, SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924 & SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538(Sonatype-2022-6438) 
 
-This branch (2.13.5-CVE-2025-52999-sonatype-2022-6438) contains a comprehensive security remediation of two denial-of-service
-vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
+This branch (2.13.5-CVE-2025-52999-sonatype-2022-6438) contains a comprehensive security remediation of denial-of-service (DoS) and Allocation of Resources Without Limits or Throttling vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
 aligned with the API introduced in jackson-core 2.15.0 but extended with broader parser coverage
 and additional attack-vector protections — addressing both a nesting-depth exhaustion attack
-(CVE-2025-52999) and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
+(CVE-2025-52999), Allocation of Resources Without Limits or Throttling (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924), and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
 
 ---
 
@@ -12,20 +11,23 @@ and additional attack-vector protections — addressing both a nesting-depth exh
 
 | ID | Type | Severity | CVSS | Upstream Fix |
 |----|------|----------|------|--------------|
-| CVE-2025-52999 | Denial of Service — unbounded nesting depth | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
-| Sonatype-2022-6438 | Denial of Service — unbounded numeric token length | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
-
+| [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | Denial of Service — unbounded nesting depth | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
+| [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | Denial of Service — unbounded numeric token length | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
+| [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) | Allocation of Resources Without Limits or Throttling | **High** | 8.7 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.18.6, 2.21.1 or higher. |
 ---
 
 ## Affected and Remediated Versions
 
-| Version | CVE-2025-52999 | Sonatype-2022-6438 |
-|---------|---------------|-------------------|
-| 2.13.5 | Vulnerable | Vulnerable |
-| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** |
-| 2.14.x | Vulnerable | Vulnerable |
-| 2.15.0+ | Remediated | Remediated |
-
+| Version | [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) |
+|---------|---------------|-------------------|-------------------|
+| 2.13.5 | Vulnerable | Vulnerable | Vulnerable |
+| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** | **Remediated** |
+| 2.14.x | Vulnerable | Vulnerable | Vulnerable |
+| 2.15.x | Remediated | Remediated | Vulnerable |
+| 2.16.x | Remediated | Remediated | Vulnerable |
+| 2.17.x | Remediated | Remediated | Vulnerable |
+| 2.18.6+ | Remediated | Remediated | **Remediated** |
+| 2.21.1+ | Remediated | Remediated | **Remediated** |
 ---
 
 ## Vulnerability Description
