@@ -2,8 +2,8 @@ package com.fasterxml.jackson.core.constraints;
 
 import com.fasterxml.jackson.core.async.ByteArrayFeeder;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static junit.framework.TestCase.assertEquals;
+import static junit.framework.TestCase.fail;
 
 import com.fasterxml.jackson.core.*;
 import com.fasterxml.jackson.core.exc.StreamConstraintsException;

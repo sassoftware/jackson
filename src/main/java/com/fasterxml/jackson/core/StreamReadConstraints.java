@@ -69,17 +69,28 @@ public class StreamReadConstraints
      */
     public static final int MAX_BIGINT_SCALE_MAGNITUDE = 100000;
 
+    /**
+     * Default setting for maximum document length:
+     * see {@link Builder#maxDocumentLength(long)} for details.
+     *
+     * @since 2.15
+     */
+    public static final long DEFAULT_MAX_DOC_LENGTH = Long.MAX_VALUE;
+
     protected final int _maxNestingDepth;
     protected final int _maxNumLen;
     protected final int _maxStringLen;
+    protected final long _maxDocLen;
 
     private static final StreamReadConstraints DEFAULT =
-        new StreamReadConstraints(DEFAULT_MAX_DEPTH, DEFAULT_MAX_NUM_LEN, DEFAULT_MAX_STRING_LEN);
+        new StreamReadConstraints(DEFAULT_MAX_DEPTH, DEFAULT_MAX_NUM_LEN, DEFAULT_MAX_STRING_LEN,
+                DEFAULT_MAX_DOC_LENGTH);
 
     public static final class Builder {
         private int maxNestingDepth;
         private int maxNumLen;
         private int maxStringLen;
+        private long maxDocLen;
 
         /**
          * Configure the maximum nesting depth to accept. Limiting nesting depth
@@ -149,24 +160,49 @@ public class StreamReadConstraints
             return this;
         }
 
-        Builder() {
-            this(DEFAULT_MAX_DEPTH, DEFAULT_MAX_NUM_LEN, DEFAULT_MAX_STRING_LEN);
+        /**
+         * Configure the maximum document length (in input units, bytes or chars).
+         * Document-length checking is disabled when set to {@code Long.MAX_VALUE}
+         * (the default).
+         *
+         * @param maxDocLen maximum allowed document length (must be positive)
+         *
+         * @return this builder
+         * @throws IllegalArgumentException if {@code maxDocLen} is not positive
+         *
+         * @since 2.15
+         */
+        public Builder maxDocumentLength(final long maxDocLen) {
+            if (maxDocLen <= 0) {
+                throw new IllegalArgumentException("Cannot set maxDocumentLength to a non-positive value");
+            }
+            this.maxDocLen = maxDocLen;
+            return this;
         }
 
-        Builder(final int maxNestingDepth, final int maxNumLen, final int maxStringLen) {
+        Builder() {
+            this(DEFAULT_MAX_DEPTH, DEFAULT_MAX_NUM_LEN, DEFAULT_MAX_STRING_LEN,
+                    DEFAULT_MAX_DOC_LENGTH);
+        }
+
+        Builder(final int maxNestingDepth, final int maxNumLen, final int maxStringLen,
+                final long maxDocLen) {
             this.maxNestingDepth = maxNestingDepth;
             this.maxNumLen = maxNumLen;
             this.maxStringLen = maxStringLen;
+            this.maxDocLen = maxDocLen;
         }
 
         Builder(StreamReadConstraints src) {
             maxNestingDepth = src._maxNestingDepth;
             maxNumLen = src._maxNumLen;
             maxStringLen = src._maxStringLen;
+            maxDocLen = src._maxDocLen;
         }
 
         public StreamReadConstraints build() {
-            return new StreamReadConstraints(maxNestingDepth, maxNumLen, maxStringLen);
+            return new StreamReadConstraints(maxNestingDepth, maxNumLen, maxStringLen,
+                    maxDocLen);
         }
     }
 
@@ -177,10 +213,12 @@ public class StreamReadConstraints
      * @param maxNumLen configured maximum numeric token length
      * @param maxStringLen configured maximum string length
      */
-    protected StreamReadConstraints(final int maxNestingDepth, final int maxNumLen, final int maxStringLen) {
+    protected StreamReadConstraints(final int maxNestingDepth, final int maxNumLen,
+            final int maxStringLen, final long maxDocLen) {
         _maxNestingDepth = maxNestingDepth;
         _maxNumLen = maxNumLen;
         _maxStringLen = maxStringLen;
+        _maxDocLen = maxDocLen;
     }
 
     /**
@@ -248,6 +286,30 @@ public class StreamReadConstraints
      */
     public int getMaxStringLength() {
         return _maxStringLen;
+    }
+
+    /**
+     * Returns the configured maximum document length, or {@code Long.MAX_VALUE}
+     * if no limit has been configured.
+     *
+     * @return maximum allowed document length
+     *
+     * @since 2.15
+     */
+    public long getMaxDocumentLength() {
+        return _maxDocLen;
+    }
+
+    /**
+     * Returns {@code true} if a document-length limit has been explicitly
+     * configured (i.e., is not the default {@code Long.MAX_VALUE}).
+     *
+     * @return whether a document length limit is active
+     *
+     * @since 2.15
+     */
+    public boolean hasMaxDocumentLength() {
+        return _maxDocLen != DEFAULT_MAX_DOC_LENGTH;
     }
 
     /**
@@ -351,6 +413,26 @@ public class StreamReadConstraints
             throw new StreamConstraintsException(String.format(
                     "Number length (%d) exceeds the maximum length (%d)",
                     numLen, _maxNumLen));
+        }
+    }
+
+    /**
+     * Validate that the total number of bytes or characters processed so far
+     * does not exceed the configured maximum document length.
+     *
+     * @param len total bytes or characters processed
+     *
+     * @throws StreamConstraintsException if {@code len} exceeds the
+     *   configured maximum document length
+     *
+     * @since 2.15
+     */
+    public void validateDocumentLength(long len) throws StreamConstraintsException
+    {
+        if (len > _maxDocLen) {
+            throw new StreamConstraintsException(String.format(
+                    "Document length (%d) exceeds the maximum allowed (%d)",
+                    len, _maxDocLen));
         }
     }
 }

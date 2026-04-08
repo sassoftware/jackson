@@ -76,6 +76,13 @@ public abstract class TSFBuilder<F extends JsonFactory,
      * additional processing on output during content generation.
      */
     protected OutputDecorator _outputDecorator;
+
+    /**
+     * Constraints for streaming reads.
+     *
+     * @since 2.15
+     */
+    protected StreamReadConstraints _streamReadConstraints;
     
     /*
     /**********************************************************************
@@ -89,12 +96,14 @@ public abstract class TSFBuilder<F extends JsonFactory,
         _streamWriteFeatures = DEFAULT_GENERATOR_FEATURE_FLAGS;
         _inputDecorator = null;
         _outputDecorator = null;
+        _streamReadConstraints = StreamReadConstraints.defaults();
     }
 
     protected TSFBuilder(JsonFactory base)
     {
         this(base._factoryFeatures,
                 base._parserFeatures, base._generatorFeatures);
+        _streamReadConstraints = base._streamReadConstraints;
     }
 
     protected TSFBuilder(int factoryFeatures,
@@ -259,6 +268,20 @@ public abstract class TSFBuilder<F extends JsonFactory,
 
     public B outputDecorator(OutputDecorator dec) {
         _outputDecorator = dec;
+        return _this();
+    }
+
+    /**
+     * Configure the {@link StreamReadConstraints} for the factory to build.
+     *
+     * @param src constraints to use
+     * @return this builder
+     *
+     * @since 2.15
+     */
+    public B streamReadConstraints(StreamReadConstraints src) {
+        _streamReadConstraints = (src == null)
+                ? StreamReadConstraints.defaults() : src;
         return _this();
     }
 

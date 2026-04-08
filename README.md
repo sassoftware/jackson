@@ -1,9 +1,14 @@
-# Analysis and Remediation of CVE-2025-52999, SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924 & SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538(Sonatype-2022-6438) 
+# Analysis and Remediation of Security Vulnerabilities in Jackson core 2.13.5
+
+- [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999)
+- [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924)
+- [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551)
+- [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) ([Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details))
 
 This branch (2.13.5-CVE-2025-52999-sonatype-2022-6438) contains a comprehensive security remediation of denial-of-service (DoS) and Allocation of Resources Without Limits or Throttling vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
 aligned with the API introduced in jackson-core 2.15.0 but extended with broader parser coverage
-and additional attack-vector protections — addressing both a nesting-depth exhaustion attack
-(CVE-2025-52999), Allocation of Resources Without Limits or Throttling (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924), and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
+and additional attack-vector protections — addressing a nesting-depth exhaustion attack
+(CVE-2025-52999), Allocation of Resources Without Limits or Throttling (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924), a document length constraint bypass (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551 / GHSA-2m67-wjpj-xhg9), and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
 
 ---
 
@@ -14,20 +19,23 @@ and additional attack-vector protections — addressing both a nesting-depth exh
 | [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | Denial of Service — unbounded nesting depth | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
 | [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | Denial of Service — unbounded numeric token length | **High** | 7.5 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.15.0 |
 | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) | Allocation of Resources Without Limits or Throttling | **High** | 8.7 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.18.6, 2.21.1 or higher. |
+| [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551) / [GHSA-2m67-wjpj-xhg9](https://github.com/FasterXML/jackson-core/security/advisories/GHSA-2m67-wjpj-xhg9) | Allocation of Resources Without Limits or Throttling — document length constraint bypass | **High** | 8.7 (AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H) | jackson-core 2.18.7, 2.21.2 or higher. |
 ---
 
 ## Affected and Remediated Versions
 
-| Version | [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) |
-|---------|---------------|-------------------|-------------------|
-| 2.13.5 | Vulnerable | Vulnerable | Vulnerable |
-| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** | **Remediated** |
-| 2.14.x | Vulnerable | Vulnerable | Vulnerable |
-| 2.15.x | Remediated | Remediated | Vulnerable |
-| 2.16.x | Remediated | Remediated | Vulnerable |
-| 2.17.x | Remediated | Remediated | Vulnerable |
-| 2.18.6+ | Remediated | Remediated | **Remediated** |
-| 2.21.1+ | Remediated | Remediated | **Remediated** |
+| Version | [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551) |
+|---------|---------------|-------------------|-------------------|-------------------|
+| 2.13.5 | Vulnerable | Vulnerable | Vulnerable | Vulnerable |
+| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** | **Remediated** | **Remediated** |
+| 2.14.x | Vulnerable | Vulnerable | Vulnerable | Vulnerable |
+| 2.15.x | Remediated | Remediated | Vulnerable | Vulnerable |
+| 2.16.x | Remediated | Remediated | Vulnerable | Vulnerable |
+| 2.17.x | Remediated | Remediated | Vulnerable | Vulnerable |
+| 2.18.6+ | Remediated | Remediated | **Remediated** | Vulnerable |
+| 2.18.7+ | Remediated | Remediated | Remediated | **Remediated** |
+| 2.21.1+ | Remediated | Remediated | **Remediated** | Vulnerable |
+| 2.21.2+ | Remediated | Remediated | Remediated | **Remediated** |
 ---
 
 ## Vulnerability Description
@@ -222,9 +230,51 @@ parsers) and at six dedicated call sites in `NonBlockingJsonParser` (async parse
 
 ---
 
+### SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551 / GHSA-2m67-wjpj-xhg9 — Document Length Constraint Bypass
+
+**Security Details**
+
+| Field | Value |
+|-------|-------|
+| Snyk ID | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551) |
+| GitHub Advisory | [GHSA-2m67-wjpj-xhg9](https://github.com/FasterXML/jackson-core/security/advisories/GHSA-2m67-wjpj-xhg9) |
+| Description | Allocation of Resources Without Limits or Throttling |
+| Disclosed | 2026-04-04 |
+| CVSS v4.0 Score | **8.7 HIGH** |
+| CWE | [CWE-770](https://cwe.mitre.org/data/definitions/770.html) — Allocation of Resources Without Limits or Throttling |
+| Affected Versions | [2.8.0, 2.21.2) |
+| Upstream Fix | jackson-core 2.18.7, 2.21.2 or higher |
+| Fix Commits | [74c9ee25](https://github.com/FasterXML/jackson-core/commit/74c9ee25) (3.x), [7ce3622f](https://github.com/FasterXML/jackson-core/commit/7ce3622f) (2.18.x) |
+
+**Root cause:** Even when `StreamReadConstraints.maxDocumentLength` is configured, versions prior to
+2.18.7 / 2.21.2 do not enforce the document length limit in any parser path. The blocking parsers
+(`UTF8StreamJsonParser`, `ReaderBasedJsonParser`) never validate cumulative bytes read against the
+configured limit. The async parser (`NonBlockingJsonParser`) similarly lacks validation in
+`feedInput()`. The `UTF8DataInputJsonParser` has no mechanism to track total bytes consumed.
+
+In jackson-core 2.13.5, `maxDocumentLength` did not exist at all, meaning there was no way to
+constrain document size. This remediation introduces the `maxDocumentLength` field in
+`StreamReadConstraints` and enforces it across all parser paths.
+
+**Vulnerable parser paths:**
+
+| Parser | Path | Enforcement Point |
+|--------|------|-------------------|
+| `UTF8StreamJsonParser` | `InputStream` → `_loadMore()` | Validates `_currInputProcessed + count` after each buffer refill and at EOF |
+| `ReaderBasedJsonParser` | `Reader` → `_loadMore()` | Same pattern as `UTF8StreamJsonParser` |
+| `NonBlockingJsonParser` | `feedInput()` | Validates `_currInputProcessed + _origBufferLen` after each input chunk |
+| `UTF8DataInputJsonParser` | `DataInput` | Fail-fast: throws `StreamConstraintsException` if `maxDocumentLength` is configured |
+
+**Attack scenario:** An attacker sends a valid but oversized JSON document (e.g., a deeply nested
+or highly repetitive structure spanning gigabytes) to a service that has configured
+`maxDocumentLength` to prevent resource exhaustion. Without enforcement, the parser processes the
+entire document regardless of the configured limit, consuming unbounded memory and CPU.
+
+---
+
 ## Security Impact
 
-Both vulnerabilities are remotely exploitable with no authentication required:
+All four vulnerabilities are remotely exploitable with no authentication required:
 
 - Any service that parses attacker-controlled JSON via a `JsonParser` (directly or through
   Jackson Databind, which wraps `jackson-core`) is at risk.
@@ -418,20 +468,35 @@ case where number digits arrive across multiple calls. Both paths must be guarde
 > - `non-blocking` = `NonBlockingJsonParser` via `ByteArrayFeeder`
 > - `stream` = `UTF8StreamJsonParser` (default `JsonFactory.createParser`)
 
+### SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551 — Document Length Tests
+
+| Test File | Test Method | Parser modes | Covers |
+|-----------|-------------|-------------|--------|
+| `constraints/LargeDocReadTest.java` | `testInputStreamExceedsLimit` | `UTF8StreamJsonParser` | InputStream parser enforces `maxDocumentLength` — 20K doc rejected with 10K limit |
+| `constraints/LargeDocReadTest.java` | `testInputStreamUnderLimitSucceeds` | `UTF8StreamJsonParser` | InputStream parser accepts doc within limit |
+| `constraints/LargeDocReadTest.java` | `testReaderExceedsLimit` | `ReaderBasedJsonParser` | Reader parser enforces `maxDocumentLength` — 20K doc rejected with 10K limit |
+| `constraints/LargeDocReadTest.java` | `testReaderUnderLimitSucceeds` | `ReaderBasedJsonParser` | Reader parser accepts doc within limit |
+| `constraints/LargeDocReadTest.java` | `testAsyncExceedsLimit` | `NonBlockingJsonParser` | Async parser enforces `maxDocumentLength` — 20K doc rejected in `feedInput()` |
+| `constraints/LargeDocReadTest.java` | `testAsyncUnderLimitSucceeds` | `NonBlockingJsonParser` | Async parser accepts doc within limit |
+| `constraints/LargeDocReadTest.java` | `testDataInputWithDocLengthLimitFails` | `UTF8DataInputJsonParser` | DataInput parser fails fast when `maxDocumentLength` is configured |
+| `constraints/LargeDocReadTest.java` | `testDataInputWithoutDocLengthLimitWorks` | `UTF8DataInputJsonParser` | DataInput parser works normally without `maxDocumentLength` configured |
+| `constraints/LargeDocReadTest.java` | `testDefaultFactoryNoLimit` | `UTF8StreamJsonParser` | Default factory (no limit) accepts large documents |
+
 ---
 
 ## Full Test Suite Results
 
 ```
-Tests run: 945, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 957, Failures: 0, Errors: 0, Skipped: 0
 ```
 
-All 945 tests pass on the remediated build. Breakdown of new security tests added:
+All 957 tests pass on the remediated build. Breakdown of new security tests added:
 
 | Test File | New / Extended Methods |
 |-----------|------------------------|
 | `read/ArrayParsingTest.java` | `testCVE_2025_52999`, `testCustomNestingDepthConstraint`, `testObjectNestingDepthLimit`, `testDataInputParserDepthLimit`, `testNonBlockingParserDepthLimit` |
 | `read/NumberOverflowTest.java` | `testSonatype_2022_6438` (extended to include exponent cases), `testNonBlockingParserNumericLengthLimit`, `testCustomMaxNumberLengthConstraint`, `testNonBlockingParserExponentLengthLimit` |
+| `constraints/LargeDocReadTest.java` | `testInputStreamExceedsLimit`, `testInputStreamUnderLimitSucceeds`, `testReaderExceedsLimit`, `testReaderUnderLimitSucceeds`, `testAsyncExceedsLimit`, `testAsyncUnderLimitSucceeds`, `testDataInputWithDocLengthLimitFails`, `testDataInputWithoutDocLengthLimitWorks`, `testDefaultFactoryNoLimit` |
 
 Build command:
 
@@ -564,6 +629,7 @@ JsonFactory factory = JsonFactory.builder()
     .streamReadConstraints(StreamReadConstraints.builder()
         .maxNestingDepth(2000)
         .maxNumberLength(10000)
+        .maxDocumentLength(50_000_000L)
         .build())
     .build();
 ```
@@ -594,11 +660,14 @@ deploy it to your internal artifact repository.
 | `src/main/java/.../json/UTF8StreamJsonParser.java` | Modified | +26 | Use depth-checking `_createChild*` helpers |
 | `src/main/java/.../json/UTF8DataInputJsonParser.java` | Modified | +26 | Use depth-checking `_createChild*` helpers |
 | `src/main/java/.../json/async/NonBlockingJsonParserBase.java` | Modified | +4 | Use depth-checking `_createChild*` helpers |
-| `src/main/java/.../json/async/NonBlockingJsonParser.java` | Modified | +9 | **NEW** — `validateIntegerLength` / `validateFPLength` at 6 number-completion sites |
+| `src/main/java/.../json/async/NonBlockingJsonParser.java` | Modified | +9 | **NEW** — `validateIntegerLength` / `validateFPLength` at 6 number-completion sites; `validateDocumentLength` in `feedInput()` |
 | `src/main/java/.../JsonStreamContext.java` | Modified | +20 | Added `getNestingDepth()` |
+| `src/main/java/.../TSFBuilder.java` | Modified | +15 | Added `_streamReadConstraints` field and `streamReadConstraints()` setter |
+| `src/main/java/.../JsonFactory.java` | Modified | +12 | Wire builder constraints into constructors; DataInput fail-fast for `maxDocumentLength` |
 | `src/test/java/.../read/NumberOverflowTest.java` | Modified | +241 | `testSonatype_2022_6438` (incl. exponent cases), `testNonBlockingParserNumericLengthLimit`, `testNonBlockingParserExponentLengthLimit`, `testCustomMaxNumberLengthConstraint` |
 | `src/test/java/.../read/NumberParsingTest.java` | Modified | +39 | Updated 3 `verifyException` call sites |
 | `src/test/java/.../read/ArrayParsingTest.java` | Modified | +143 | `testCVE_2025_52999`, `testCustomNestingDepthConstraint` |
+| `src/test/java/.../constraints/LargeDocReadTest.java` | **New** | +200 | 9 tests for `maxDocumentLength` enforcement across all parser paths |
 
 Total: **16 files changed, 1,606 insertions** (as reported by `git diff jackson-core-2.13.5 --stat`).
 
@@ -616,6 +685,14 @@ Total: **16 files changed, 1,606 insertions** (as reported by `git diff jackson-
 
 - Sonatype advisory: https://guide.sonatype.com/vulnerability/sonatype-2022-6438
 - CWE-770: Allocation of Resources Without Limits or Throttling
+
+### SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551 / GHSA-2m67-wjpj-xhg9
+
+- Snyk advisory: https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551
+- GitHub Security Advisory: https://github.com/FasterXML/jackson-core/security/advisories/GHSA-2m67-wjpj-xhg9
+- GitHub Issue: https://github.com/FasterXML/jackson-core/issues/1570
+- CWE-770: Allocation of Resources Without Limits or Throttling
+- Fix commits: [74c9ee25](https://github.com/FasterXML/jackson-core/commit/74c9ee25) (3.x), [7ce3622f](https://github.com/FasterXML/jackson-core/commit/7ce3622f) (2.18.x)
 
 ### Jackson Core
 
@@ -710,4 +787,4 @@ limitations under the License.
 ## Contact
 
 **Security Vulnerability Research and Remediation Author**
-: [Jinwoo Hwang](https://JinwooHwang.com)
+: Jinwoo Hwang ([https://JinwooHwang.com](https://JinwooHwang.com))

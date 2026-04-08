@@ -259,6 +259,7 @@ public class UTF8StreamJsonParser
                 final int bufSize = _inputEnd;
 
                 _currInputProcessed += bufSize;
+                _streamReadConstraints.validateDocumentLength(_currInputProcessed + count);
                 _currInputRowStart -= bufSize;
 
                 // 26-Nov-2015, tatu: Since name-offset requires it too, must offset
@@ -273,6 +274,8 @@ public class UTF8StreamJsonParser
             }
             // End of input
             _closeInput();
+            // Validate total document length including the final buffer
+            _streamReadConstraints.validateDocumentLength(_currInputProcessed + _inputEnd);
             // Should never return 0, so let's fail
             if (count == 0) {
                 throw new IOException("InputStream.read() returned 0 characters when trying to read "+_inputBuffer.length+" bytes");

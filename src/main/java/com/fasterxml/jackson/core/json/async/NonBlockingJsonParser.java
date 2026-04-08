@@ -117,6 +117,7 @@ public class NonBlockingJsonParser
         _inputPtr = start;
         _inputEnd = end;
         _origBufferLen = end - start;
+        _streamReadConstraints.validateDocumentLength(_currInputProcessed + _origBufferLen);
     }
 
     @Override
