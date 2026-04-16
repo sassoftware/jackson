@@ -2,13 +2,25 @@
 
 - [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999)
 - [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924)
-- [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551)
+- [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551) ([GHSA-2m67-wjpj-xhg9](https://github.com/FasterXML/jackson-core/security/advisories/GHSA-2m67-wjpj-xhg9))
 - [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) ([Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details))
 
-This branch (2.13.5-CVE-2025-52999-sonatype-2022-6438) contains a comprehensive security remediation of denial-of-service (DoS) and Allocation of Resources Without Limits or Throttling vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
+This branch (`2.13.5-CVE-2025-52999-sonatype-2022-6438-GHSA-2m67-wjpj-xhg9`) contains a comprehensive security remediation of denial-of-service (DoS) and Allocation of Resources Without Limits or Throttling vulnerabilities targeting **jackson-core 2.13.5**. It introduces the `StreamReadConstraints` API —
 aligned with the API introduced in jackson-core 2.15.0 but extended with broader parser coverage
 and additional attack-vector protections — addressing a nesting-depth exhaustion attack
 (CVE-2025-52999), Allocation of Resources Without Limits or Throttling (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924), a document length constraint bypass (SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551 / GHSA-2m67-wjpj-xhg9), and a numeric token length exhaustion attack (Sonatype-2022-6438) while remaining compatible with the public API surface of jackson-core version 2.13.5.
+
+### Branch History
+
+| Branch | Vulnerabilities Addressed |
+|--------|---------------------------|
+| `2.13.5-CVE-2025-52999-sonatype-2022-6438` | CVE-2025-52999, Sonatype-2022-6438, SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924 |
+| `2.13.5-CVE-2025-52999-sonatype-2022-6438-GHSA-2m67-wjpj-xhg9` | All of the above + GHSA-2m67-wjpj-xhg9 (document length constraint bypass) |
+
+The original branch (`2.13.5-CVE-2025-52999-sonatype-2022-6438`) remediates three vulnerabilities
+and is preserved on the `sasso` remote. This branch extends it with the additional remediation of
+[GHSA-2m67-wjpj-xhg9](https://github.com/FasterXML/jackson-core/security/advisories/GHSA-2m67-wjpj-xhg9),
+which enforces `maxDocumentLength` across all parser paths.
 
 ---
 
@@ -27,7 +39,8 @@ and additional attack-vector protections — addressing a nesting-depth exhausti
 | Version | [CVE-2025-52999](https://nvd.nist.gov/vuln/detail/CVE-2025-52999) | [Sonatype-2022-6438](https://guide.sonatype.com/vulnerability/sonatype-2022-6438/security-details) / [SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-7569538) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924) | [SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551](https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551) |
 |---------|---------------|-------------------|-------------------|-------------------|
 | 2.13.5 | Vulnerable | Vulnerable | Vulnerable | Vulnerable |
-| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** | **Remediated** | **Remediated** |
+| 2.13.5-CVE-2025-52999-sonatype-2022-6438 | **Remediated** | **Remediated** | **Remediated** | Vulnerable |
+| 2.13.5-CVE-2025-52999-sonatype-2022-6438-GHSA-2m67-wjpj-xhg9 | **Remediated** | **Remediated** | **Remediated** | **Remediated** |
 | 2.14.x | Vulnerable | Vulnerable | Vulnerable | Vulnerable |
 | 2.15.x | Remediated | Remediated | Vulnerable | Vulnerable |
 | 2.16.x | Remediated | Remediated | Vulnerable | Vulnerable |
@@ -639,7 +652,7 @@ JsonFactory factory = JsonFactory.builder()
 ```bash
 git clone https://github.com/sassoftware/jackson-core.git
 cd jackson-core
-git checkout 2.13.5-CVE-2025-52999-sonatype-2022-6438
+git checkout 2.13.5-CVE-2025-52999-sonatype-2022-6438-GHSA-2m67-wjpj-xhg9
 ./mvnw install -DskipTests
 ```
 
@@ -744,10 +757,10 @@ Even after remediation, consider:
 | Component | Version |
 |-----------|---------|
 | Base tag | `jackson-core-2.13.5` |
-| Branch | `2.13.5-CVE-2025-52999-sonatype-2022-6438` |
+| Branch | `2.13.5-CVE-2025-52999-sonatype-2022-6438-GHSA-2m67-wjpj-xhg9` |
 | Build tool | Maven (wrapper: `./mvnw`) |
 | Test framework | JUnit 3 / `TestCase`-style |
-| Test count | 945 |
+| Test count | 957 |
 
 ### Build and Test
 
